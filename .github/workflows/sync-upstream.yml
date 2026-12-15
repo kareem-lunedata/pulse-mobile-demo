@@ -1,4 +1,5 @@
 # Keeps this fork in step with Dennis's repo, so lab.lunedata.io shows his latest changes.
+# The push starts the GitHub Pages build by itself.
 # Every 5 minutes (GitHub may run it a few minutes late), or on demand from the Actions tab.
 name: Sync from Dennis's repo
 on:
@@ -7,7 +8,6 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-  pages: write
 concurrency: sync-upstream
 jobs:
   sync:
@@ -31,9 +31,3 @@ jobs:
           git merge --no-edit upstream/main
           git push origin HEAD:main
           echo "changed=true" >> "$GITHUB_OUTPUT"
-      # A push made with the workflow's token does not start a Pages build, so ask for one.
-      - name: Rebuild GitHub Pages
-        if: steps.merge.outputs.changed == 'true'
-        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
-        env:
-          GH_TOKEN: ${{ github.token }}
