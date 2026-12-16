@@ -1,10 +1,8 @@
 # Keeps this fork in step with Dennis's repo, so lab.lunedata.io shows his latest changes.
 # The push starts the GitHub Pages build by itself.
-# Every 5 minutes (GitHub may run it a few minutes late), or on demand from the Actions tab.
+# Runs on demand only: Actions tab → Run workflow, or `gh workflow run sync-upstream.yml`.
 name: Sync from Dennis's repo
 on:
-  schedule:
-    - cron: '*/5 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
